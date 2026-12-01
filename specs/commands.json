@@ -1,0 +1,44 @@
+[
+  {
+    "id": "01_short_distance",
+    "command": "짧은 거리를 점프해",
+    "spec": "specs/01_short_distance.json",
+    "env": "data/envs/mimicraft/01_short_distance_env.yaml"
+  },
+  {
+    "id": "02_normal_distance",
+    "command": "보통 거리로 점프해",
+    "spec": "specs/02_normal_distance.json",
+    "env": "data/envs/mimicraft/02_normal_distance_env.yaml"
+  },
+  {
+    "id": "03_long_distance",
+    "command": "먼 거리를 점프해",
+    "spec": "specs/03_long_distance.json",
+    "env": "data/envs/mimicraft/03_long_distance_env.yaml"
+  },
+  {
+    "id": "04_low_height",
+    "command": "낮게 점프해",
+    "spec": "specs/04_low_height.json",
+    "env": "data/envs/mimicraft/04_low_height_env.yaml"
+  },
+  {
+    "id": "05_high_height",
+    "command": "높게 점프해",
+    "spec": "specs/05_high_height.json",
+    "env": "data/envs/mimicraft/05_high_height_env.yaml"
+  },
+  {
+    "id": "06_arms_forward",
+    "command": "양팔을 어깨 높이에서 앞으로 뻗고 점프 내내 유지해",
+    "spec": "specs/06_arms_forward.json",
+    "env": "data/envs/mimicraft/06_arms_forward_env.yaml"
+  },
+  {
+    "id": "07_arms_wide",
+    "command": "양팔을 양옆으로 벌리고 점프해",
+    "spec": "specs/07_arms_wide.json",
+    "env": "data/envs/mimicraft/07_arms_wide_env.yaml"
+  }
+]

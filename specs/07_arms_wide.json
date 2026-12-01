@@ -1,0 +1,341 @@
+{
+  "command": "양팔을 양옆으로 벌리고 점프해",
+  "version": 42,
+  "name": "07_arms_wide",
+  "base_motion": "jump",
+  "style_beta": 0.65,
+  "goal_terms": [
+    {
+      "name": "keep_jump_apex",
+      "feature": "root_apex_dz_m",
+      "operator": "match",
+      "target": {
+        "baseline": "root_apex_dz_m",
+        "scale": 1.0
+      },
+      "sigma": 0.085,
+      "weight": 1.0,
+      "bonus": 3.0,
+      "phase": "apex",
+      "timing": "event_once"
+    }
+  ],
+  "quality_terms": [
+    {
+      "name": "quality_feet_align_x",
+      "feature": "feet_dx_m",
+      "operator": "minimize",
+      "sigma": 0.06,
+      "weight": 0.15,
+      "phase": "all",
+      "timing": "per_step"
+    },
+    {
+      "name": "quality_lateral_drift",
+      "feature": "root_dy_m",
+      "operator": "minimize",
+      "sigma": 0.12,
+      "weight": 0.05,
+      "phase": "all",
+      "timing": "per_step"
+    },
+    {
+      "name": "postcondition_position_drift",
+      "feature": "root_dx_m_drift_after_completion",
+      "operator": "minimize",
+      "sigma": 0.12,
+      "weight": 0.2,
+      "phase": {
+        "within_after": {
+          "event": "completion",
+          "steps": 10
+        }
+      },
+      "timing": "per_step"
+    },
+    {
+      "name": "postcondition_settle_speed",
+      "feature": "root_vx_m_s",
+      "operator": "minimize",
+      "sigma": 0.25,
+      "weight": 0.1,
+      "phase": {
+        "within_after": {
+          "event": "completion",
+          "steps": 10
+        }
+      },
+      "timing": "per_step"
+    },
+    {
+      "name": "both_feet_settle",
+      "feature": "both_feet_contact",
+      "operator": "at_least",
+      "target": 1.0,
+      "sigma": 0.5,
+      "weight": 0.06,
+      "phase": {
+        "within_after": {
+          "event": "landing",
+          "steps": 4
+        }
+      },
+      "timing": "per_step"
+    },
+    {
+      "name": "landing_vertical_impact",
+      "feature": "landing_vz_abs_m_s",
+      "operator": "huber_minimize",
+      "sigma": 0.5,
+      "cap_units": 2.0,
+      "weight": 0.04,
+      "phase": "landing",
+      "timing": "event_once"
+    }
+  ],
+  "style_terms": [
+    {
+      "name": "right_wide_primary",
+      "feature": "right_hand_upperarm_y",
+      "operator": "linear_at_most",
+      "weight": 0.3,
+      "bonus": 4.0,
+      "phase": "all",
+      "timing": "per_step",
+      "target": -0.45,
+      "sigma": 0.6
+    },
+    {
+      "name": "right_wide_no_forward",
+      "feature": "right_hand_upperarm_x",
+      "operator": "match",
+      "weight": 0.075,
+      "bonus": 4.0,
+      "phase": {
+        "when": {
+          "feature": "right_hand_upperarm_y",
+          "operator": "at_most",
+          "target": -0.2
+        }
+      },
+      "timing": "per_step",
+      "target": 0.0,
+      "sigma": 0.25
+    },
+    {
+      "name": "right_wide_level",
+      "feature": "right_hand_upperarm_z",
+      "operator": "match",
+      "weight": 0.075,
+      "bonus": 4.0,
+      "phase": {
+        "when": {
+          "feature": "right_hand_upperarm_y",
+          "operator": "at_most",
+          "target": -0.2
+        }
+      },
+      "timing": "per_step",
+      "target": 0.0,
+      "sigma": 0.25
+    },
+    {
+      "name": "right_wide_extension",
+      "feature": "right_hand_upperarm_dist",
+      "operator": "linear_at_least",
+      "weight": 0.05,
+      "bonus": 4.0,
+      "phase": {
+        "when": {
+          "feature": "right_hand_upperarm_y",
+          "operator": "at_most",
+          "target": -0.2
+        }
+      },
+      "timing": "per_step",
+      "target": 0.43,
+      "sigma": 0.3
+    },
+    {
+      "name": "left_wide_primary",
+      "feature": "left_hand_upperarm_y",
+      "operator": "linear_at_least",
+      "weight": 0.3,
+      "bonus": 4.0,
+      "phase": "all",
+      "timing": "per_step",
+      "target": 0.45,
+      "sigma": 0.6
+    },
+    {
+      "name": "left_wide_no_forward",
+      "feature": "left_hand_upperarm_x",
+      "operator": "match",
+      "weight": 0.075,
+      "bonus": 4.0,
+      "phase": {
+        "when": {
+          "feature": "left_hand_upperarm_y",
+          "operator": "at_least",
+          "target": 0.2
+        }
+      },
+      "timing": "per_step",
+      "target": 0.0,
+      "sigma": 0.25
+    },
+    {
+      "name": "left_wide_level",
+      "feature": "left_hand_upperarm_z",
+      "operator": "match",
+      "weight": 0.075,
+      "bonus": 4.0,
+      "phase": {
+        "when": {
+          "feature": "left_hand_upperarm_y",
+          "operator": "at_least",
+          "target": 0.2
+        }
+      },
+      "timing": "per_step",
+      "target": 0.0,
+      "sigma": 0.25
+    },
+    {
+      "name": "left_wide_extension",
+      "feature": "left_hand_upperarm_dist",
+      "operator": "linear_at_least",
+      "weight": 0.05,
+      "bonus": 4.0,
+      "phase": {
+        "when": {
+          "feature": "left_hand_upperarm_y",
+          "operator": "at_least",
+          "target": 0.2
+        }
+      },
+      "timing": "per_step",
+      "target": 0.43,
+      "sigma": 0.3
+    }
+  ],
+  "quality_constraints": [
+    {
+      "name": "monitor_feet_align",
+      "feature": "feet_dx_m",
+      "operator": "inside_range",
+      "bounds": [
+        -0.06,
+        0.06
+      ],
+      "phase": "landing",
+      "enforcement": "monitor_only",
+      "enabled": true
+    },
+    {
+      "name": "monitor_lateral_drift",
+      "feature": "root_dy_m",
+      "operator": "inside_range",
+      "bounds": [
+        -0.12,
+        0.12
+      ],
+      "phase": "landing",
+      "enforcement": "monitor_only",
+      "enabled": true
+    },
+    {
+      "name": "monitor_two_foot_contact",
+      "feature": "both_feet_contact",
+      "operator": "at_least",
+      "target": 1.0,
+      "phase": "landing",
+      "enforcement": "monitor_only",
+      "enabled": true
+    }
+  ],
+  "event_rules": [
+    {
+      "name": "apex",
+      "feature": "root_vz_m_s",
+      "requires_phase": "flight",
+      "direction": "falling",
+      "arm_above": 0.04,
+      "trigger_below": -0.04,
+      "once_per_episode": true,
+      "min_consecutive": 1
+    }
+  ],
+  "feature_bindings": {
+    "right_hand_upperarm_x": {
+      "kind": "body_axis_delta",
+      "a": "right_hand",
+      "b": "right_upper_arm",
+      "axis": "x",
+      "frame": "heading_current"
+    },
+    "right_hand_upperarm_y": {
+      "kind": "body_axis_delta",
+      "a": "right_hand",
+      "b": "right_upper_arm",
+      "axis": "y",
+      "frame": "heading_current"
+    },
+    "right_hand_upperarm_z": {
+      "kind": "body_axis_delta",
+      "a": "right_hand",
+      "b": "right_upper_arm",
+      "axis": "z"
+    },
+    "right_hand_upperarm_dist": {
+      "kind": "body_distance",
+      "a": "right_hand",
+      "b": "right_upper_arm"
+    },
+    "left_hand_upperarm_x": {
+      "kind": "body_axis_delta",
+      "a": "left_hand",
+      "b": "left_upper_arm",
+      "axis": "x",
+      "frame": "heading_current"
+    },
+    "left_hand_upperarm_y": {
+      "kind": "body_axis_delta",
+      "a": "left_hand",
+      "b": "left_upper_arm",
+      "axis": "y",
+      "frame": "heading_current"
+    },
+    "left_hand_upperarm_z": {
+      "kind": "body_axis_delta",
+      "a": "left_hand",
+      "b": "left_upper_arm",
+      "axis": "z"
+    },
+    "left_hand_upperarm_dist": {
+      "kind": "body_distance",
+      "a": "left_hand",
+      "b": "left_upper_arm"
+    },
+    "right_hand_upperarm_abs_y": {
+      "kind": "body_axis_delta",
+      "a": "right_hand",
+      "b": "right_upper_arm",
+      "axis": "y",
+      "frame": "heading_current",
+      "absolute": true
+    },
+    "left_hand_upperarm_abs_y": {
+      "kind": "body_axis_delta",
+      "a": "left_hand",
+      "b": "left_upper_arm",
+      "axis": "y",
+      "frame": "heading_current",
+      "absolute": true
+    }
+  },
+  "rig_frame": {
+    "quat_order": "xyzw",
+    "forward_axis": "x"
+  }
+}

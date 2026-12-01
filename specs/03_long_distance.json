@@ -1,0 +1,156 @@
+{
+  "command": "먼 거리를 점프해",
+  "version": 42,
+  "name": "03_long_distance",
+  "base_motion": "jump",
+  "style_beta": 0.0,
+  "goal_terms": [
+    {
+      "name": "distance_trajectory",
+      "feature": "root_dx_m",
+      "operator": "match",
+      "target": {
+        "ramp_final": 1.5,
+        "steps": 40
+      },
+      "sigma": 0.25,
+      "weight": 0.5,
+      "bonus": 1.0,
+      "phase": "all",
+      "timing": "per_step"
+    },
+    {
+      "name": "distance_landing",
+      "feature": "root_dx_m",
+      "operator": "match",
+      "target": 1.5,
+      "sigma": 0.3,
+      "weight": 0.5,
+      "bonus": 10.0,
+      "phase": "landing",
+      "timing": "event_once"
+    }
+  ],
+  "quality_terms": [
+    {
+      "name": "quality_feet_align_x",
+      "feature": "feet_dx_m",
+      "operator": "minimize",
+      "sigma": 0.06,
+      "weight": 0.15,
+      "phase": "all",
+      "timing": "per_step"
+    },
+    {
+      "name": "quality_lateral_drift",
+      "feature": "root_dy_m",
+      "operator": "minimize",
+      "sigma": 0.12,
+      "weight": 0.05,
+      "phase": "all",
+      "timing": "per_step"
+    },
+    {
+      "name": "postcondition_position_drift",
+      "feature": "root_dx_m_drift_after_completion",
+      "operator": "minimize",
+      "sigma": 0.12,
+      "weight": 0.2,
+      "phase": {
+        "within_after": {
+          "event": "completion",
+          "steps": 10
+        }
+      },
+      "timing": "per_step"
+    },
+    {
+      "name": "postcondition_settle_speed",
+      "feature": "root_vx_m_s",
+      "operator": "minimize",
+      "sigma": 0.25,
+      "weight": 0.1,
+      "phase": {
+        "within_after": {
+          "event": "completion",
+          "steps": 10
+        }
+      },
+      "timing": "per_step"
+    },
+    {
+      "name": "both_feet_settle",
+      "feature": "both_feet_contact",
+      "operator": "at_least",
+      "target": 1.0,
+      "sigma": 0.5,
+      "weight": 0.06,
+      "phase": {
+        "within_after": {
+          "event": "landing",
+          "steps": 4
+        }
+      },
+      "timing": "per_step"
+    },
+    {
+      "name": "landing_vertical_impact",
+      "feature": "landing_vz_abs_m_s",
+      "operator": "huber_minimize",
+      "sigma": 0.5,
+      "cap_units": 2.0,
+      "weight": 0.04,
+      "phase": "landing",
+      "timing": "event_once"
+    }
+  ],
+  "style_terms": [],
+  "quality_constraints": [
+    {
+      "name": "monitor_feet_align",
+      "feature": "feet_dx_m",
+      "operator": "inside_range",
+      "bounds": [
+        -0.06,
+        0.06
+      ],
+      "phase": "landing",
+      "enforcement": "monitor_only",
+      "enabled": true
+    },
+    {
+      "name": "monitor_lateral_drift",
+      "feature": "root_dy_m",
+      "operator": "inside_range",
+      "bounds": [
+        -0.12,
+        0.12
+      ],
+      "phase": "landing",
+      "enforcement": "monitor_only",
+      "enabled": true
+    },
+    {
+      "name": "monitor_two_foot_contact",
+      "feature": "both_feet_contact",
+      "operator": "at_least",
+      "target": 1.0,
+      "phase": "landing",
+      "enforcement": "monitor_only",
+      "enabled": true
+    }
+  ],
+  "event_rules": [
+    {
+      "name": "apex",
+      "feature": "root_vz_m_s",
+      "requires_phase": "flight",
+      "direction": "falling",
+      "arm_above": 0.04,
+      "trigger_below": -0.04,
+      "once_per_episode": true,
+      "min_consecutive": 1
+    }
+  ],
+  "feature_bindings": {}
+}

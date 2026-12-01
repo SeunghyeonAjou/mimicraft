@@ -1,0 +1,121 @@
+# Mimicraft fine-tuning env: "높게 점프해"
+# Base: data/envs/mimicraft/jump_base_env.yaml + reward spec specs/05_high_height.json
+env_name: deepmimic
+char_file: data/assets/humanoid/humanoid.xml
+camera_mode: track
+episode_length: 1.77
+global_obs: true
+root_height_obs: true
+pose_termination: true
+pose_termination_dist: 1.0
+enable_phase_obs: false
+enable_tar_obs: true
+num_phase_encoding: 4
+tar_obs_steps:
+- 1
+- 2
+- 3
+rand_reset: false
+log_tracking_error: false
+ref_char_offset:
+- 2.0
+- 0.0
+- 0.0
+init_pose:
+- 0
+- 0
+- 0.882416
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 1.5708
+- 0
+- 0
+- 0
+- -1.5708
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+enable_early_termination: true
+key_bodies:
+- head
+- right_hand
+- left_hand
+- right_foot
+- left_foot
+contact_bodies:
+- right_foot
+- left_foot
+motion_file: data/motions/humanoid/humanoid_jump.pkl
+joint_err_w:
+- 1.0
+- 0.6
+- 0.6
+- 0.4
+- 0.0
+- 0.6
+- 0.4
+- 0.0
+- 1.0
+- 0.6
+- 0.4
+- 1.0
+- 0.6
+- 0.4
+reward_pose_w: 0.5
+reward_vel_w: 0.1
+reward_root_pose_w: 0.15
+reward_root_vel_w: 0.1
+reward_key_pos_w: 0.15
+reward_pose_scale: 0.25
+reward_vel_scale: 0.01
+reward_root_pose_scale: 5.0
+reward_root_vel_scale: 1.0
+reward_key_pos_scale: 10.0
+visualize_ref_char: false
+task_enable: true
+task_spec_file: specs/05_high_height.json
+task_profile_file: specs/profiles/jump_baseline.json
+task_style_beta: 0.0
+task_mimic_w: 0.2
+task_task_w: 0.8
+task_contact_eps: 0.1
+task_min_flight_steps: 3
+task_stable_steps: 3
+task_log_every: 30
+task_body_groups:
+  pelvis: 0
+  torso: 1
+  head: 2
+  right_upper_arm: 3
+  right_lower_arm: 4
+  right_hand: 5
+  left_upper_arm: 6
+  left_lower_arm: 7
+  left_hand: 8
+  right_thigh: 9
+  right_shin: 10
+  right_foot: 11
+  left_thigh: 12
+  left_shin: 13
+  left_foot: 14

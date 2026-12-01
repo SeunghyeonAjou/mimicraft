@@ -1,0 +1,17 @@
+Mimicraft
+Copyright 2026 Seunghyeon Hwang
+
+This project is a derivative of MimicKit (https://github.com/xbpeng/MimicKit),
+Copyright Xue Bin Peng, licensed under the Apache License, Version 2.0.
+Based on MimicKit commit 2ed1e6c.
+
+Files changed from MimicKit (each carries a notice at the top):
+  mimickit/envs/deepmimic_env.py      task reward hook, mimic_release_bodies
+  mimickit/engines/isaac_lab_engine.py  Isaac Lab 3.0 port
+  mimickit/run.py                     test-mode video saving
+
+Added by Mimicraft:
+  mimickit/envs/reward_engine/, specs/, data/envs/mimicraft/, tools/mimicraft/,
+  prompts/, tests/, docs/reward_spec.md, docs/results.md, docs/development.md, docs/media/
+
+docs/README_MimicKit.md and docs/README_*.md are MimicKit's original documentation.

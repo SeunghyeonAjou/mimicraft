@@ -1,0 +1,9 @@
+id,command_ko,model_path,env_config,target_value
+00,원본 점프,output/mimicraft/base/model.pt,,
+01,짧은 거리를 점프해,output/mimicraft/01_short_distance/model.pt,,landing_dx=0.5m
+02,보통 거리로 점프해,output/mimicraft/02_normal_distance/model.pt,,landing_dx=1.0m
+03,먼 거리를 점프해,output/mimicraft/03_long_distance/model.pt,,landing_dx=1.5m
+04,낮게 점프해,output/mimicraft/04_low_height/model.pt,,apex=0.75x원본
+05,높게 점프해,output/mimicraft/05_high_height/model.pt,,apex=1.3x원본
+06,양팔을 앞으로 뻗고 점프,output/mimicraft/06_arms_forward/model.pt,,hand_x>=0.45 y~0 z~0
+07,양팔을 옆으로 벌리고 점프,output/mimicraft/07_arms_wide/model.pt,,|hand_y|>=0.45 x~0 z~0
